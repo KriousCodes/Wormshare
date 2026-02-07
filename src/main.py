@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 import gi
 import os
 import subprocess
@@ -8,23 +10,23 @@ gi.require_version('Adw', '1')
 gi.require_version('Notify', '0.7')
 from gi.repository import Gtk, Adw, GLib, Gio, Gdk, GdkPixbuf, Notify
 
-class LDropApp(Adw.Application):
+class WormShareApp(Adw.Application):
     def __init__(self):
-        super().__init__(application_id='com.kriouscodes.ldrop')
+        super().__init__(application_id='io.github.kriouscodes.wormshare')
 
     def do_activate(self):
         style_manager = Adw.StyleManager.get_default()
         style_manager.set_color_scheme(Adw.ColorScheme.PREFER_DARK)
         self.apply_custom_styling()
 
-        Notify.init("L-Drop")
+        Notify.init("WormShare")
         self.history_items = []
 
-        self.win = Adw.ApplicationWindow(application=self, title="L-Drop")
+        self.win = Adw.ApplicationWindow(application=self, title="WormShare")
         self.win.set_default_size(500, 750)
         
         # Set custom icon using system icon theme
-        self.win.set_icon_name("com.kriouscodes.ldrop")
+        self.win.set_icon_name("io.github.kriouscodes.wormshare")
 
         # The ViewStack handles the "Pages"
         self.main_stack = Adw.ViewStack()
@@ -62,7 +64,7 @@ class LDropApp(Adw.Application):
         box.set_margin_start(40)
         box.set_margin_end(40)
 
-        title = Gtk.Label(label="L-Drop")
+        title = Gtk.Label(label="WormShare")
         title.add_css_class("main-title")
         box.append(title)
 
@@ -354,7 +356,7 @@ class LDropApp(Adw.Application):
         download_dir = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOWNLOAD)
         if not download_dir:
             download_dir = os.path.expanduser("~")
-        path = os.path.join(download_dir, "L-Drop Saves")
+        path = os.path.join(download_dir, "WormShare Downloads")
         if not os.path.exists(path): os.makedirs(path)
         threading.Thread(target=self.run_receive, args=(code, path), daemon=True).start()
 
@@ -418,5 +420,5 @@ class LDropApp(Adw.Application):
             row.set_halign(Gtk.Align.START)
             self.history_list.append(row)
 
-app = LDropApp()
+app = WormShareApp()
 app.run(None)

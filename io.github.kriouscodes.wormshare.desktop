@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=WormShare
+Comment=Secure file sharing via Magic-Wormhole
+Exec=wormshare
+Icon=io.github.kriouscodes.wormshare
+Terminal=false
+Categories=Utility;Network;FileTransfer;

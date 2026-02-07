@@ -1,16 +1,22 @@
-name: l-drop
+name: wormshare
 base: core24
 version: '1.0.0'
+title: WormShare
 summary: Secure file sharing via Magic-Wormhole
 description: |
-  L-Drop is a modern file sharing application for Linux 
+  WormShare is a modern file sharing application for Linux 
   using the Magic-Wormhole protocol.
+license: MIT
+contact: https://github.com/kriouscodes
+website: https://github.com/kriouscodes/wormshare
+source-code: https://github.com/kriouscodes/wormshare
+issues: https://github.com/kriouscodes/wormshare/issues
 
 grade: stable
 confinement: strict
 
 parts:
-  l-drop:
+  wormshare:
     plugin: python
     source: .
     python-packages:
@@ -26,10 +32,10 @@ parts:
       - libgtk-4-1
       - libadwaita-1-0
       - gir1.2-gtk-4.0
-      - gir1.2-adwaita-1
+      - gir1.2-adw-1
 
 apps:
-  l-drop:
+  wormshare:
     command: bin/python3 $SNAP/src/main.py
     # This helps the app find 'wormhole' inside the snap
     environment:
@@ -37,3 +43,5 @@ apps:
     extensions: [gnome]
     plugs:
       - home
+      - network
+      - network-bind
